@@ -25,6 +25,7 @@ import { TransformWrapper, TransformComponent, type ReactZoomPanPinchRef } from 
 import { Button } from '@/components/ui/button';
 import { browseMapScale, centerMapOn, fitMapRegion, followMapPlayer } from '@/game/map-view';
 import { createRace, racePose, raceDisplayPose, stepRace, RACE_BOUNDS, type RaceInput } from '@/game/sim/race';
+import { EntryPrompt } from './EntryPrompt';
 import { createSmoke, stepSmoke } from '@/game/sim/tyre-smoke';
 import { loadPlans, plans } from '@/game/plans';
 import { lazy, Suspense } from 'react';
@@ -256,6 +257,7 @@ export function GameMap() {
         />
         <SceneryDepth />
         <EntryGlow />
+        {spot === 'entry' && !racing && !fullPage && <EntryPrompt onEnter={() => setRace(true)} />}
         <MapWidthRuler width={WORLD_WIDTH} y={WORLD_HEIGHT / 2} />
         <MachineFan on={miningOn} />
         <MachineController on={miningOn} runtime={runtime} />
