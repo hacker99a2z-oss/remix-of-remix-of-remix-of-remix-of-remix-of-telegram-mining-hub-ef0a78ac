@@ -1,0 +1,12 @@
+[
+ {"capability":"code","source":"github","outcome":"copied as-is (same stack)","status":"verified","next_action":null},
+ {"capability":"assets (110 images/models)","source":"source project CDN","outcome":"re-uploaded to this project","status":"verified","next_action":null},
+ {"capability":"schema (profiles, player_balances, add_mined)","source":"generated types; no SQL in repo","outcome":"recreated in Lovable Cloud","status":"applied, sign-in flow not exercised","next_action":"owner signs in once to confirm saving"},
+ {"capability":"records and users","source":"source project database","outcome":"not in repository","status":"pending","next_action":"owner exports saved balances from the old project if they matter"},
+ {"capability":"auth (Google, Lovable)","source":"lovable broker","outcome":"providers enabled","status":"unverified","next_action":"owner signs in"},
+ {"capability":"authorization","source":"own-rows-only rules implied by code","outcome":"recreated","status":"applied, unverified","next_action":"owner signs in"},
+ {"capability":"external providers","source":"Telegram Mini App script (display only)","outcome":"preserved in code","status":"copied","next_action":null},
+ {"capability":"public endpoints, webhooks, schedules","source":"none found","outcome":"n/a","status":"verified","next_action":null},
+ {"capability":"secrets","source":"none required beyond Cloud","outcome":"n/a","status":"verified","next_action":null},
+ {"capability":"verification","source":"tests + preview","outcome":"125 tests pass; home map renders with all images","status":"verified","next_action":null}
+]
