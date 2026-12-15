@@ -1,4 +1,4 @@
-import map from '@/assets/pinewood-map-track-round.webp.asset.json';
+import map from '@/assets/pinewood-map-no-track.webp.asset.json';
 
 // Copy ONLY the existing object pixels, not the grass surrounding its silhouette.
 // Native base depth matches PlayerCharacter's foot-y sort, so it can pass behind.

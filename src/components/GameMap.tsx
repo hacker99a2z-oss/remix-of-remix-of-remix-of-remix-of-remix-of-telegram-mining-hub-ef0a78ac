@@ -15,7 +15,7 @@ import { SceneryDepth } from './SceneryDepth';
 import { EntryGlow } from "./EntryGlow";
 import { DriveView3D } from "@/components/DriveView3D";
 import { createCar } from "@/game/sim/car";
-import mapImage from "@/assets/pinewood-map-track-round.webp.asset.json";
+import mapImage from "@/assets/pinewood-map-no-track.webp.asset.json";
 import { MAP_ART, WORLD } from "@/game/map-size";
 import { MapWidthRuler } from "@/components/MapWidthRuler";
 import { MiningAttendant } from './MiningAttendant';
@@ -24,9 +24,7 @@ import { createMiningRuntime } from '@/game/sim/mining-runtime';
 import { TransformWrapper, TransformComponent, type ReactZoomPanPinchRef } from 'react-zoom-pan-pinch';
 import { Button } from '@/components/ui/button';
 import { browseMapScale, centerMapOn, fitMapRegion, followMapPlayer } from '@/game/map-view';
-import { BendZones } from './BendZones';
 import { createRace, racePose, raceDisplayPose, stepRace, RACE_BOUNDS, type RaceInput } from '@/game/sim/race';
-import { EntryPrompt } from './EntryPrompt';
 import { createSmoke, stepSmoke } from '@/game/sim/tyre-smoke';
 import { loadPlans, plans } from '@/game/plans';
 import { lazy, Suspense } from 'react';
@@ -249,7 +247,7 @@ export function GameMap() {
       >
         <img
           src={mapImage.url}
-          alt="Gold mine, water pond and dirt road leading to a winding race track with red and white kerbs"
+          alt="Gold mine, water pond and dirt road beside an open grass field"
           draggable={false}
           fetchPriority="high"
           className="pointer-events-none absolute top-0 left-0"
@@ -258,8 +256,6 @@ export function GameMap() {
         />
         <SceneryDepth />
         <EntryGlow />
-        <BendZones />
-        {spot === 'entry' && !racing && !fullPage && <EntryPrompt onEnter={() => setRace(true)} />}
         <MapWidthRuler width={WORLD_WIDTH} y={WORLD_HEIGHT / 2} />
         <MachineFan on={miningOn} />
         <MachineController on={miningOn} runtime={runtime} />
