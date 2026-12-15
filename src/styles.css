@@ -519,5 +519,5 @@
 /* Race mode: the Entry bubble is a button, and the pedals and Exit sit just above the tabs. */
 .entry-prompt-button { display: block; cursor: pointer; }
 .race-controls { bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
-/* Left edge, a little below the middle: the owner's marked spot on the grass beside the start straight. */
-.race-exit { top: 59.5%; transform: translateY(-50%); }
+/* Top-left corner of the screen, where the owner asked for it. */
+.race-exit { top: calc(env(safe-area-inset-top, 0px) + 16px); }

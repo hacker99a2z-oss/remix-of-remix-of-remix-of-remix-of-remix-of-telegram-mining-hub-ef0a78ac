@@ -3,7 +3,6 @@ import { MachineDrumLever } from "./MachineDrumLever";
 import { WaterPumpControl } from "./WaterPumpControl";
 import { PlayerCharacter } from "./PlayerCharacter";
 import { PlayerJoystick } from "./PlayerJoystick";
-import { CarPedals } from "./CarPedals";
 import { TabBar } from "./TabBar";
 import { ReferPage } from "./ReferPage";
 import { TaskPage } from "./TaskPage";
@@ -14,7 +13,6 @@ import type { MoveInput } from "@/game/sim/player";
 import type { SpotId } from "@/game/sim/spots";
 import { SceneryDepth } from './SceneryDepth';
 import { EntryGlow } from "./EntryGlow";
-import { F1Car } from "@/components/F1Car";
 import { DriveView3D } from "@/components/DriveView3D";
 import { createCar } from "@/game/sim/car";
 import mapImage from "@/assets/pinewood-map-track-round.webp.asset.json";
@@ -26,13 +24,10 @@ import { createMiningRuntime } from '@/game/sim/mining-runtime';
 import { TransformWrapper, TransformComponent, type ReactZoomPanPinchRef } from 'react-zoom-pan-pinch';
 import { Button } from '@/components/ui/button';
 import { browseMapScale, centerMapOn, fitMapRegion, followMapPlayer } from '@/game/map-view';
-import { SpeedLimitBoards } from '@/components/SpeedLimitBoards';
 import { BendZones } from './BendZones';
 import { createRace, racePose, raceDisplayPose, stepRace, RACE_BOUNDS, type RaceInput } from '@/game/sim/race';
 import { EntryPrompt } from './EntryPrompt';
 import { createSmoke, stepSmoke } from '@/game/sim/tyre-smoke';
-import { TyreSmoke } from './TyreSmoke';
-import { RaceFire } from './RaceFire';
 import { loadPlans, plans } from '@/game/plans';
 import { lazy, Suspense } from 'react';
 const MineScene3D = lazy(() => import('./MineScene3D'));
@@ -263,11 +258,7 @@ export function GameMap() {
         />
         <SceneryDepth />
         <EntryGlow />
-        <SpeedLimitBoards />
         <BendZones />
-        <F1Car parked input={idleInput} active={drivingRef} follow={followRef} carRef={carRef} step={stepRaceCar} recovery={race} />
-        <TyreSmoke smoke={smoke} draw={drawSmoke} />
-        <RaceFire race={race} car={carRef} draw={drawFire} />
         {spot === 'entry' && !racing && !fullPage && <EntryPrompt onEnter={() => setRace(true)} />}
         <MapWidthRuler width={WORLD_WIDTH} y={WORLD_HEIGHT / 2} />
         <MachineFan on={miningOn} />
@@ -283,7 +274,6 @@ export function GameMap() {
       </TransformWrapper>
       </div>
       {!driving && !racing && !fullPage && <PlayerJoystick input={playerInput} />}
-      {racing && !fullPage && <CarPedals pedals={pedals} />}
       {racing && !fullPage && (
         <button type="button" data-testid="race-exit" onClick={() => setRace(false)}
           className="race-exit absolute left-4 z-50 rounded-xl border-2 border-zinc-900 bg-linear-to-b from-amber-300 to-amber-600 px-4 py-2 text-sm font-extrabold text-zinc-900 shadow-[0_4px_0_#18181b]">

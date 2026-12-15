@@ -1,0 +1,1 @@
+- Race mode currently mounts no car, pedals, tyre smoke, exhaust fire or speed-limit boards (owner removed them to place something else); their components and race.ts stay unmounted, and Exit sits screen-fixed at the top-left. Why: do not re-mount them unless asked.
